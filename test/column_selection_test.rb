@@ -38,7 +38,7 @@ class ColumnSelectionTest < Minitest::Test
     assert_empty Ghost.normalized_attributes
   end
 
-  def test_custom_table_name_works_when_methods_are_called_in_the_class_body
+  def test_custom_table_name_set_in_the_class_body_is_used
     thing = LegacyThing.new(name: "\u00A0Widget ")
 
     assert_equal "Widget", thing.name

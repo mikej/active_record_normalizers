@@ -12,6 +12,10 @@ namespace :db do
     models.each do |model|
       print "Processing #{model.name}... "
 
+      # Normalizations for string and text columns are added when the schema
+      # loads, so load it before asking which attributes are normalized.
+      model.load_schema
+
       # Get attributes that have normalizations defined
       normalized_attributes = model.normalized_attributes.to_a.map(&:to_s)
       if normalized_attributes.empty?

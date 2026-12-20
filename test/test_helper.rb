@@ -56,9 +56,6 @@ end
 
 class LegacyThing < TestRecord
   self.table_name = "tbl_legacy_things"
-
-  add_normalization_of_blank_strings_to_nil
-  add_stripping_of_leading_and_trailing_whitespace_from_strings
 end
 
 class Ghost < TestRecord

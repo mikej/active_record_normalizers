@@ -8,6 +8,14 @@ All notable changes to this project are documented in this file. Releases are Gi
 ### Changed
 
 - Whitespace stripping now also removes leading and trailing Unicode whitespace such as non-breaking spaces (`U+00A0`). Previously only the ASCII characters treated as whitespace by `String#strip` were removed. Values already in the database aren't changed until they're assigned again; run `bin/rails db:normalize_existing_records` after upgrading to update them.
+- A model's string and text columns are now looked up when Active Record loads its schema, instead of when the class is defined. This fixes several problems with the `inherited` hook setup:
+  - `self.table_name` set in the class body is now respected. Previously these models used the table name Rails guessed from the class name, so they were normalized against the wrong table or not at all.
+  - Columns in `ignored_columns` are no longer normalized.
+  - String and text columns added later are picked up when the schema reloads (e.g. after `reset_column_information`).
+  - Defining a model no longer queries the database, so apps can eager load without one.
+  - Anonymous subclasses (`Class.new(ApplicationRecord)`) no longer raise `ArgumentError`.
+
+  `normalized_attributes` is now empty until the model's schema has loaded. `db:normalize_existing_records` loads it for each model.
 - Require Active Record 7.2 or later. `normalizes` was introduced in 7.1, but on 7.1 a query value that normalizes to `nil` (e.g. `where(name: " ")`) generates `= NULL` instead of `IS NULL`, so it matches nothing. Rather than support 7.1 with that caveat, the minimum is 7.2, where such queries are correctly generated as `IS NULL`.
 
 ### Added
