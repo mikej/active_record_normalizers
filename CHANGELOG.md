@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file. Releases are Gi
 
 ## [Unreleased]
 
+### Changed
+
+- **Behaviour change:** whitespace stripping now also removes leading and trailing Unicode whitespace, such as
+  non-breaking spaces (`U+00A0`), not only the ASCII whitespace that `String#strip` removes. Values already in the
+  database aren't changed until they're assigned again; run `bin/rails db:normalize_existing_records` after upgrading
+  to update them.
+- Declare the `activerecord >= 7.1` dependency in the gemspec. The gem already needed it (it relies on `normalizes`).
+
+### Added
+
+- Test suite (Minitest with an in-memory SQLite database). `bundle exec rake` now runs the tests as well as Standard.
 - Documentation: fuller README (usage, API, behaviour, the Rake task, caveats, release process) and this changelog.
 
 ## [v0.1.3]
