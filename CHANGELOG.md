@@ -16,6 +16,7 @@ All notable changes to this project are documented in this file. Releases are Gi
 ### Added
 
 - Test suite (Minitest with an in-memory SQLite database). `bundle exec rake` now runs the tests as well as Standard.
+  CI runs the tests on Active Record 8.1 and 7.1.
 - Documentation: fuller README (usage, API, behaviour, the Rake task, caveats, release process) and this changelog.
 
 ## [v0.1.3]

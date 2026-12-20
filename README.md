@@ -160,6 +160,13 @@ After checking out the repo, run `bin/setup` to install dependencies, and `bin/c
 
 The tests use Minitest with an in-memory SQLite database, so they don't need a Rails app or a database server.
 
+CI also runs the tests against the oldest supported Active Record version, 7.1. To do the same locally:
+
+```bash
+BUNDLE_GEMFILE=gemfiles/rails_7_1.gemfile bundle install
+BUNDLE_GEMFILE=gemfiles/rails_7_1.gemfile bundle exec rake test
+```
+
 ### Releasing a New Version
 
 The gem is installed from Git tags, not RubyGems. The release process is:

@@ -10,11 +10,23 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    name: Ruby ${{ matrix.ruby }}
+    name: Ruby ${{ matrix.ruby }} / Rails ${{ matrix.rails }}
     strategy:
+      fail-fast: false
       matrix:
-        ruby:
-          - '3.4'
+        include:
+          # Latest Rails: tests and Standard linting (the default Rake task).
+          - ruby: '3.4'
+            rails: '8.1'
+            gemfile: Gemfile
+            task: default
+          # Oldest supported Rails (normalizes was added in 7.1): tests only.
+          - ruby: '3.4'
+            rails: '7.1'
+            gemfile: gemfiles/rails_7_1.gemfile
+            task: test
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/${{ matrix.gemfile }}
 
     steps:
       - uses: actions/checkout@v4
@@ -25,5 +37,5 @@ jobs:
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
-      - name: Run the default task
-        run: bundle exec rake
+      - name: Run rake ${{ matrix.task }}
+        run: bundle exec rake ${{ matrix.task }}
