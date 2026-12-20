@@ -164,8 +164,9 @@ It writes to every table, so back up your production database first and consider
 - **No per-column opt-out.** The methods always cover every string and text column. To leave a model out completely,
   inherit it from a class that doesn't call them, or don't use the `inherited` hook and call the methods in each
   model that needs them.
-- **Writes that skip attribute assignment.** `update_columns`, `update_all`, `insert_all`, `upsert_all` and raw SQL
-  don't go through normalization.
+- **Raw SQL.** Values written with SQL strings (`connection.execute`, or a string passed to `update_all`) aren't
+  normalized. Writes that pass a hash of values are, because Rails also normalizes values as it serializes them
+  for the database. That includes `update_columns`, `update_column`, `update_all`, `insert_all` and `upsert_all`.
 
 ## Development
 
