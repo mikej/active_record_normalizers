@@ -29,7 +29,7 @@ Then run `bundle install`. See [CHANGELOG.md](CHANGELOG.md) for the available ve
 
 ## Usage
 
-### Apply to every model (recommended)
+### Apply to Every Model (Recommended)
 
 Include a module for each normalizer in `ApplicationRecord`, and use `inherited` to apply them to each model as it's defined:
 
@@ -59,7 +59,7 @@ user.nickname  # => nil
 
 Calling `super` first in `inherited` is important: it lets Active Record finish setting up the subclass before the gem looks up its columns.
 
-### Apply to individual models
+### Apply to Individual Models
 
 Alternatively you can include the modules in a single model and call the class methods in the model’s body:
 
