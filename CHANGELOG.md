@@ -20,8 +20,7 @@ All notable changes to this project are documented in this file. Releases are Gi
 
 ## [v0.1.1]
 
-- Add the `db:normalize_existing_records` Rake task, loaded through a Railtie, for applying normalizations to rows
-  that are already stored.
+- Add the `db:normalize_existing_records` Rake task, loaded through a Railtie, for applying normalizations to rows that are already stored.
 
 ## [v0.1.0]
 
