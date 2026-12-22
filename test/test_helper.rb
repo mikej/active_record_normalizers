@@ -36,6 +36,7 @@ ActiveRecord::Schema.define do
   create_table :serialized_records, force: true do |t|
     t.string :name
     t.text :details
+    t.text :tags
     t.text :prefs
   end
 end
@@ -86,5 +87,6 @@ class SerializedRecord < TestRecord
   Details = Struct.new(:amount)
 
   serialize :details, coder: YAML, type: Details, yaml: {permitted_classes: [Details]}
+  serialize :tags, coder: YAML, type: Array
   store :prefs, accessors: [:colour], coder: JSON
 end

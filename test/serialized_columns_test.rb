@@ -16,6 +16,18 @@ class SerializedColumnsTest < Minitest::Test
     assert_equal 5, record.reload.details.amount
   end
 
+  def test_empty_serialized_array_is_not_turned_into_nil
+    record = SerializedRecord.new(tags: [])
+
+    assert_equal [], record.tags
+    record.tags << "x"
+    assert_equal ["x"], record.tags
+  end
+
+  def test_empty_store_is_not_turned_into_nil
+    assert_equal({}, SerializedRecord.new(prefs: {}).prefs)
+  end
+
   def test_store_values_are_saved
     record = SerializedRecord.create!(colour: "red")
 
