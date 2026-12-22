@@ -7,10 +7,7 @@ All notable changes to this project are documented in this file. Releases are Gi
 
 ### Changed
 
-- **Behaviour change:** whitespace stripping now also removes leading and trailing Unicode whitespace, such as
-  non-breaking spaces (`U+00A0`), not only the ASCII whitespace that `String#strip` removes. Values already in the
-  database aren't changed until they're assigned again; run `bin/rails db:normalize_existing_records` after upgrading
-  to update them.
+- Whitespace stripping now also removes leading and trailing Unicode whitespace such as non-breaking spaces (`U+00A0`). Previously only the ASCII characters treated as whitespace by `String#strip` were removed. Values already in the database aren't changed until they're assigned again; run `bin/rails db:normalize_existing_records` after upgrading to update them.
 - Declare the `activerecord >= 7.1` dependency in the gemspec. The gem already needed it (it relies on `normalizes`).
 
 ### Added
@@ -22,7 +19,7 @@ All notable changes to this project are documented in this file. Releases are Gi
 ## [v0.1.3]
 
 - Also rescue `ActiveRecord::StatementInvalid` and `ActiveRecord::ConnectionNotEstablished` when reading a model's
-  columns, so models can load when a table doesn't exist yet or there's no database connection.
+  columns so models can load when a table doesn't exist yet or when there's no database connection.
 
 ## [v0.1.2]
 
