@@ -9,7 +9,7 @@ All notable changes to this project are documented in this file. Releases are Gi
 
 ### Fixed
 
-- Columns declared with `serialize` or `store` raised `NoMethodError` (e.g. `undefined method 'gsub'`) when assigned, because the normalizers were given the deserialized object instead of a string. Since v0.2.0 the normalizations are added after the class body has run, so they now wrap `serialize` instead of the other way round. The normalizers now leave any value that isn't a string unchanged.
+- Columns declared with `serialize` or `store` raised `NoMethodError` (e.g. `undefined method 'gsub'`) when assigned, because the normalizers were given the deserialized object instead of a string. Since v0.2.0 the normalizations are added after the class body has run, so they now wrap `serialize` instead of the other way round. The normalizers now leave any value that isn't a string unchanged. This also fixes empty arrays and hashes in such columns being turned into `nil` when assigned.
 
 ## [v0.2.0]
 
