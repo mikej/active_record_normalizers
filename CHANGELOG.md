@@ -15,7 +15,7 @@ All notable changes to this project are documented in this file. Releases are Gi
   - Defining a model no longer queries the database, so apps can eager load without one.
   - Anonymous subclasses (`Class.new(ApplicationRecord)`) no longer raise `ArgumentError`.
 
-  `normalized_attributes` is now empty until the model's schema has loaded. `db:normalize_existing_records` loads it for each model.
+  The gem's normalizations are now missing from `normalized_attributes` until the model's schema has loaded. `db:normalize_existing_records` loads it for each model.
 - Require Active Record 7.2 or later. `normalizes` was introduced in 7.1, but on 7.1 a query value that normalizes to `nil` (e.g. `where(name: " ")`) generates `= NULL` instead of `IS NULL`, so it matches nothing. Rather than support 7.1 with that caveat, the minimum is 7.2, where such queries are correctly generated as `IS NULL`.
 
 ### Added

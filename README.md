@@ -98,7 +98,7 @@ Calling either method only records that the model wants the normalization. The c
 - Defining a model doesn't touch the database, so the app boots and eager loads even when the database isn't available. That means tasks like `db:create`, `db:migrate` and `assets:precompile` work before the schema exists.
 - When the schema is reloaded (for example after `reset_column_information`), any new string or text columns are picked up.
 
-Because the columns are only known once the schema has loaded, a model's `normalized_attributes` is empty until then. Call `Model.load_schema` first if you need to read it.
+Because the gem only adds its normalizations once the columns are known, they're missing from a model's `normalized_attributes` until the schema has loaded. Attributes you normalize yourself with `normalizes` are listed straight away. Call `Model.load_schema` first if you need the full list.
 
 ## Behaviour
 

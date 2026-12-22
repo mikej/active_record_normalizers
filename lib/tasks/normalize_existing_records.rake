@@ -12,8 +12,10 @@ namespace :db do
     models.each do |model|
       print "Processing #{model.name}... "
 
-      # Normalizations for string and text columns are added when the schema
-      # loads, so load it before asking which attributes are normalized.
+      # This gem's normalizations are only added once the model's schema has
+      # loaded (unlike `normalizes` calls in the model itself, which register
+      # straight away), so load it before asking which attributes are
+      # normalized.
       model.load_schema
 
       # Get attributes that have normalizations defined

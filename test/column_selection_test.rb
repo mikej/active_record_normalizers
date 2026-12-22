@@ -15,7 +15,7 @@ class ColumnSelectionTest < Minitest::Test
   end
 
   def test_non_string_columns_are_not_normalized
-    Person.load_schema # normalized_attributes is filled in when the schema loads
+    Person.load_schema # the gem's normalizations are only added when the schema loads
     assert_equal [:bio, :name], Person.normalized_attributes.to_a.sort
     assert_equal 42, Person.new(age: " 42 ").age
   end
