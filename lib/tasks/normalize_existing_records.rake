@@ -12,6 +12,11 @@ namespace :db do
     models.each do |model|
       print "Processing #{model.name}... "
 
+      # This gem's normalizations are only added once the model's schema has
+      # loaded, so ensure the schema is loaded before checking which
+      # attributes are normalized.
+      model.load_schema
+
       # Get attributes that have normalizations defined
       normalized_attributes = model.normalized_attributes.to_a.map(&:to_s)
       if normalized_attributes.empty?

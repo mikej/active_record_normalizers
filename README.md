@@ -57,7 +57,7 @@ user.name      # => "Alice"
 user.nickname  # => nil
 ```
 
-Calling `super` first in `inherited` is important: it lets Active Record finish setting up the subclass before the gem looks up its columns.
+Call `super` first in `inherited` so Active Record finishes setting up the subclass before the normalizers are added.
 
 ### Apply to Individual Models
 
@@ -89,12 +89,16 @@ Whitespace here means the `[[:space:]]` character class plus null bytes: everyth
 
 ### Column Detection
 
-Both methods work out the columns from the model's table at the moment they're called:
+Calling either method as part of the class definition only registers that the model should use that normalization. The columns are determined when Active Record loads the model's schema, which happens the first time it's needed (building a record, running a query etc.), not when the class is defined. By then the whole class body has run, so settings such as `self.table_name` and `self.ignored_columns` are respected wherever they appear in the class.
 
 - Every `string` and `text` column is included.
-- The single table inheritance column (`type` by default) is skipped.
+- The single table inheritance column (`type` by default) is skipped. STI subclasses use their parent's normalizations.
+- Columns in `ignored_columns` are skipped.
 - On an abstract class (such as `ApplicationRecord` itself) the methods do nothing.
-- If the table can't be read (no database yet, the table doesn't exist, no connection etc.), they do nothing instead of raising an exception. That means tasks like `db:create`, `db:migrate` and `assets:precompile` still work before the schema exists.
+- Defining a model doesn't touch the database, so the app boots and eager loads even when the database isn't available. That means tasks like `db:create`, `db:migrate` and `assets:precompile` work before the schema exists.
+- When the schema is reloaded (for example after `reset_column_information`), any new string or text columns are picked up.
+
+Note: Because the gem only adds its normalizations once the columns are known they aren't included in a model's `normalized_attributes` until the schema has loaded. Ensure `Model.load_schema` has been called first if you need the full list of normalized attributes for a model.
 
 ## Behaviour
 
@@ -124,22 +128,6 @@ The task:
 
 ## Caveats and Limitations
 
-- **Custom `table_name` with the `inherited` hook.** `inherited` runs when Ruby reaches the `class Foo < ApplicationRecord`
-  line, *before* the class body. A `self.table_name = "..."` in the body hasn't run yet, so the gem looks up the
-  table Rails would have guessed from the class name. If that table doesn't exist, nothing is normalized. For these
-  models, call the methods again in the class body after setting the table name:
-
-  ```ruby
-  class LegacyCustomer < ApplicationRecord
-    self.table_name = "tbl_customers"
-
-    add_normalization_of_blank_strings_to_nil
-    add_stripping_of_leading_and_trailing_whitespace_from_strings
-  end
-  ```
-
-- **New columns.** Columns are looked up once, when the model class loads. A string or text column added by a
-  migration is only normalized once the app restarts or reloads its code, which development mode does automatically.
 - **Database defaults.** Column defaults (for example Devise's `email` and `encrypted_password`, which default to `""`)
   aren't normalized when a record is built. A new `User` still starts with `email == ""` until a value is assigned.
 - **Required columns.** Assigning `""` to a `null: false` column now gives `nil`, so the database rejects it if
