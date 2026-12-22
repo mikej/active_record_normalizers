@@ -3,8 +3,8 @@
 require_relative "test_helper"
 
 # Columns declared with `serialize` or `store` hold objects in Ruby, not
-# strings. The normalizers only change strings, so these values must reach the
-# database unchanged.
+# strings. The normalizers only change strings, so these values must be left
+# unchanged.
 class SerializedColumnsTest < Minitest::Test
   def setup
     SerializedRecord.delete_all

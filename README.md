@@ -57,7 +57,7 @@ user.name      # => "Alice"
 user.nickname  # => nil
 ```
 
-Call `super` first in `inherited` so Active Record finishes setting up the subclass before the normalizers are added.
+Call `super` first in `inherited` so Active Record finishes setting up the subclass before the normalizers are registered.
 
 ### Apply to Individual Models
 
@@ -79,7 +79,7 @@ The two normalizations are independent, so you can use either one on its own. No
 
 ### `ActiveRecordNormalizers::NormalizesBlankStringsToNil`
 
-Adds the class method `add_normalization_of_blank_strings_to_nil`, which registers `normalizes(*columns, with: ->(value) { value.presence })` for every string and text column.
+Adds the class method `add_normalization_of_blank_strings_to_nil`, which registers a `normalizes` for every string and text column that turns blank strings into `nil`.
 
 ### `ActiveRecordNormalizers::StripsLeadingAndTrailingWhitespaceFromStrings`
 
@@ -92,6 +92,7 @@ Whitespace here means the `[[:space:]]` character class plus null bytes: everyth
 Calling either method as part of the class definition only registers that the model should use that normalization. The columns are determined when Active Record loads the model's schema, which happens the first time it's needed (building a record, running a query etc.), not when the class is defined. By then the whole class body has run, so settings such as `self.table_name` and `self.ignored_columns` are respected wherever they appear in the class.
 
 - Every `string` and `text` column is included.
+- Columns declared with `serialize` or `store` are included, but their values are objects rather than strings, so they're left unchanged.
 - The single table inheritance column (`type` by default) is skipped. STI subclasses use their parent's normalizations.
 - Columns in `ignored_columns` are skipped.
 - On an abstract class (such as `ApplicationRecord` itself) the methods do nothing.

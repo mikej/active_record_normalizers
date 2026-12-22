@@ -9,8 +9,7 @@ require "minitest/autorun"
 ActiveRecord::Base.establish_connection(adapter: "sqlite3", database: ":memory:")
 ActiveRecord::Migration.verbose = false
 
-# Tables have to exist before the models are defined, because the normalizers
-# look up a model's columns when they're added.
+# Create the tables up front, so they exist when the models' schemas load.
 ActiveRecord::Schema.define do
   create_table :people, force: true do |t|
     t.string :type
