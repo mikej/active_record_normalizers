@@ -1,12 +1,12 @@
 module ActiveRecordNormalizers
-  # Shared machinery for normalizers that apply to every string and text column.
+  # Common code for normalizers that apply to every string and text column.
   #
-  # Adding a normalizer only records that the model wants it. The columns are
-  # looked up when Active Record loads the model's schema, which happens lazily
-  # the first time it's needed. By then the class body has run, so a custom
-  # `self.table_name` or `self.ignored_columns` is taken into account. The
-  # schema is loaded again after `reset_column_information`, so new columns are
-  # picked up too.
+  # Adding a normalizer only registers that the model should use that normalization.
+  # The columns are looked up when Active Record loads the model's schema, which happens
+  # lazily the first time it's needed or when Model.load_schema is called explicitly.
+  # By then the class body has run, so a custom `self.table_name` or `self.ignored_columns`
+  # is taken into account. The schema is loaded again after `reset_column_information`,
+  # so new columns are picked up too.
   module StringAndTextAttributes
     extend ActiveSupport::Concern
 
