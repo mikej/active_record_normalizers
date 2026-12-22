@@ -37,9 +37,14 @@ module ActiveRecordNormalizers
       end
 
       def load_schema!
-        # This has to run before super: `normalizes` resets the schema cache
-        # (via reload_schema_from_cache), which would undo a schema that had
-        # already been loaded.
+        # Adding normalizations via `normalizes` clears any loaded schema (the
+        # schema includes how each attribute converts values, which is what
+        # `normalizes` changes), and `load_schema` in Rails marks the schema as
+        # loaded as soon as `load_schema!` returns. So call
+        # `apply_string_and_text_normalizers`, which uses `normalizes`, before
+        # super loads the schema, not after. Done in the other order, calls to
+        # `normalizes` would wipe the schema that super has just loaded, leaving
+        # the model marked as loaded but with no schema.
         apply_string_and_text_normalizers
         super
       end
