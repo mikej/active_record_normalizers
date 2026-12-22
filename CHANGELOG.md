@@ -5,6 +5,8 @@ All notable changes to this project are documented in this file. Releases are Gi
 
 ## [Unreleased]
 
+## [v0.2.0]
+
 ### Changed
 
 - Whitespace stripping now also removes leading and trailing Unicode whitespace such as non-breaking spaces (`U+00A0`). Previously only the ASCII characters treated as whitespace by `String#strip` were removed. Values already in the database aren't changed until they're assigned again; run `bin/rails db:normalize_existing_records` after upgrading to update them.
@@ -45,7 +47,8 @@ All notable changes to this project are documented in this file. Releases are Gi
   - `ActiveRecordNormalizers::NormalizesBlankStringsToNil`
   - `ActiveRecordNormalizers::StripsLeadingAndTrailingWhitespaceFromStrings`
 
-[Unreleased]: https://github.com/mikej/active_record_normalizers/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/mikej/active_record_normalizers/compare/v0.2.0...HEAD
+[v0.2.0]: https://github.com/mikej/active_record_normalizers/compare/v0.1.3...v0.2.0
 [v0.1.3]: https://github.com/mikej/active_record_normalizers/compare/v0.1.2...v0.1.3
 [v0.1.2]: https://github.com/mikej/active_record_normalizers/compare/v0.1.1...v0.1.2
 [v0.1.1]: https://github.com/mikej/active_record_normalizers/compare/v0.1.0...v0.1.1
