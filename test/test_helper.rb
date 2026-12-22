@@ -25,12 +25,18 @@ ActiveRecord::Schema.define do
 
   create_table :strip_only_records, force: true do |t|
     t.string :name
+    t.text :bio
   end
 
   create_table :blank_only_records, force: true do |t|
     t.string :name
+    t.text :bio
   end
 end
+
+# Active Record 7.1 turns a query value that normalizes to nil into `= NULL`,
+# which matches nothing. 7.2 and later use `IS NULL`.
+NORMALIZED_NIL_QUERIES_MATCH_NULL = ActiveRecord.gem_version >= Gem::Version.new("7.2")
 
 # Mirrors the recommended setup from the README.
 class TestRecord < ActiveRecord::Base
@@ -62,6 +68,8 @@ end
 class Ghost < TestRecord
 end
 
+# Models with only one normalizer, so each one's behaviour can be tested on its
+# own.
 class StripOnlyRecord < ActiveRecord::Base
   include ActiveRecordNormalizers::StripsLeadingAndTrailingWhitespaceFromStrings
 
