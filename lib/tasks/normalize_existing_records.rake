@@ -13,9 +13,8 @@ namespace :db do
       print "Processing #{model.name}... "
 
       # This gem's normalizations are only added once the model's schema has
-      # loaded (unlike `normalizes` calls in the model itself, which register
-      # straight away), so load it before asking which attributes are
-      # normalized.
+      # loaded, so ensure the schema is loaded before checking which
+      # attributes are normalized.
       model.load_schema
 
       # Get attributes that have normalizations defined

@@ -89,7 +89,7 @@ Whitespace here means the `[[:space:]]` character class plus null bytes: everyth
 
 ### Column Detection
 
-Calling either method only records that the model wants the normalization. The columns are worked out when Active Record loads the model's schema, which happens the first time it's needed (building a record, running a query etc.), not when the class is defined. By then the whole class body has run, so settings such as `self.table_name` and `self.ignored_columns` are respected wherever they appear in the class.
+Calling either method as part of the class definition only registers that the model should use that normalization. The columns are determined when Active Record loads the model's schema, which happens the first time it's needed (building a record, running a query etc.), not when the class is defined. By then the whole class body has run, so settings such as `self.table_name` and `self.ignored_columns` are respected wherever they appear in the class.
 
 - Every `string` and `text` column is included.
 - The single table inheritance column (`type` by default) is skipped. STI subclasses use their parent's normalizations.
@@ -98,7 +98,7 @@ Calling either method only records that the model wants the normalization. The c
 - Defining a model doesn't touch the database, so the app boots and eager loads even when the database isn't available. That means tasks like `db:create`, `db:migrate` and `assets:precompile` work before the schema exists.
 - When the schema is reloaded (for example after `reset_column_information`), any new string or text columns are picked up.
 
-Because the gem only adds its normalizations once the columns are known, they're missing from a model's `normalized_attributes` until the schema has loaded. Attributes you normalize yourself with `normalizes` are listed straight away. Call `Model.load_schema` first if you need the full list.
+Note: Because the gem only adds its normalizations once the columns are known they aren't included in a model's `normalized_attributes` until the schema has loaded. Ensure `Model.load_schema` has been called first if you need the full list of normalized attributes for a model.
 
 ## Behaviour
 

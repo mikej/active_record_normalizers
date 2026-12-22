@@ -2,8 +2,8 @@
 
 require_relative "test_helper"
 
-# Which columns get normalized. Both normalizers pick their columns the same
-# way, through StringAndTextAttributes.
+# Which columns get normalized. Both normalizers determine the columns
+# using StringAndTextAttributes.
 class ColumnSelectionTest < Minitest::Test
   def setup
     Person.delete_all
@@ -15,7 +15,7 @@ class ColumnSelectionTest < Minitest::Test
   end
 
   def test_non_string_columns_are_not_normalized
-    Person.load_schema # the gem's normalizations are only added when the schema loads
+    Person.load_schema # need to load the schema as the gem's normalizations are only added when the schema loads
     assert_equal [:bio, :name], Person.normalized_attributes.to_a.sort
     assert_equal 42, Person.new(age: " 42 ").age
   end
