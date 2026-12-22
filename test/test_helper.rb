@@ -32,6 +32,12 @@ ActiveRecord::Schema.define do
     t.string :name
     t.text :bio
   end
+
+  create_table :serialized_records, force: true do |t|
+    t.string :name
+    t.text :details
+    t.text :prefs
+  end
 end
 
 # Mirrors the recommended setup from the README.
@@ -73,4 +79,12 @@ class BlankOnlyRecord < ActiveRecord::Base
   include ActiveRecordNormalizers::NormalizesBlankStringsToNil
 
   add_normalization_of_blank_strings_to_nil
+end
+
+# String and text columns whose values are objects in Ruby.
+class SerializedRecord < TestRecord
+  Details = Struct.new(:amount)
+
+  serialize :details, coder: YAML, type: Details, yaml: {permitted_classes: [Details]}
+  store :prefs, accessors: [:colour], coder: JSON
 end

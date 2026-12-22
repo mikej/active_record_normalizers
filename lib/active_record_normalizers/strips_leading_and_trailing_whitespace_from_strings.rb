@@ -7,7 +7,11 @@ module ActiveRecordNormalizers
 
     # use a regex instead of String#strip so we can remove Unicode whitespace characters
     # matched by [[:space:]] in addition to ASCII whitespace.
-    NORMALIZER = ->(value) { value.present? ? value.gsub(LEADING_OR_TRAILING_WHITESPACE, "") : value }
+    # Only strings are changed. A column declared with `serialize` or `store`
+    # holds an object in Ruby, which is left alone.
+    NORMALIZER = lambda do |value|
+      (value.is_a?(String) && value.present?) ? value.gsub(LEADING_OR_TRAILING_WHITESPACE, "") : value
+    end
 
     class_methods do
       def add_stripping_of_leading_and_trailing_whitespace_from_strings

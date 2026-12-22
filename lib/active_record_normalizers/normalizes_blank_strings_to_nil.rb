@@ -3,7 +3,9 @@ module ActiveRecordNormalizers
     extend ActiveSupport::Concern
     include ActiveRecordNormalizers::StringAndTextAttributes
 
-    NORMALIZER = ->(value) { value.presence }
+    # Only strings are changed. A column declared with `serialize` or `store`
+    # holds an object in Ruby, which is left alone.
+    NORMALIZER = ->(value) { value.is_a?(String) ? value.presence : value }
 
     class_methods do
       def add_normalization_of_blank_strings_to_nil
