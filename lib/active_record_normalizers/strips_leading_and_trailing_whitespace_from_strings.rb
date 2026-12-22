@@ -3,9 +3,6 @@ module ActiveRecordNormalizers
     extend ActiveSupport::Concern
     include ActiveRecordNormalizers::StringAndTextAttributes
 
-    # Unlike String#strip, which only removes ASCII whitespace and null bytes,
-    # [[:space:]] also matches Unicode whitespace such as non-breaking spaces
-    # (U+00A0). It's the same character class ActiveSupport's blank? uses.
     LEADING_OR_TRAILING_WHITESPACE = /\A[[:space:]\0]+|[[:space:]\0]+\z/
 
     class_methods do
@@ -15,6 +12,8 @@ module ActiveRecordNormalizers
         attributes = string_and_text_column_names
         return if attributes.empty?
 
+        # use a regex instead of String#strip so we can remove Unicode whitespace characters
+        # matched by [[:space:]] in addition to ASCII whitespace.
         normalizes(
           *attributes,
           with: ->(value) { value.present? ? value.gsub(LEADING_OR_TRAILING_WHITESPACE, "") : value }
