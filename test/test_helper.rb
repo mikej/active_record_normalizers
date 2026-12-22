@@ -34,10 +34,6 @@ ActiveRecord::Schema.define do
   end
 end
 
-# Active Record 7.1 turns a query value that normalizes to nil into `= NULL`,
-# which matches nothing. 7.2 and later use `IS NULL`.
-NORMALIZED_NIL_QUERIES_MATCH_NULL = ActiveRecord.gem_version >= Gem::Version.new("7.2")
-
 # Mirrors the recommended setup from the README.
 class TestRecord < ActiveRecord::Base
   self.abstract_class = true

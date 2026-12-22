@@ -8,12 +8,12 @@ All notable changes to this project are documented in this file. Releases are Gi
 ### Changed
 
 - Whitespace stripping now also removes leading and trailing Unicode whitespace such as non-breaking spaces (`U+00A0`). Previously only the ASCII characters treated as whitespace by `String#strip` were removed. Values already in the database aren't changed until they're assigned again; run `bin/rails db:normalize_existing_records` after upgrading to update them.
-- Declare the `activerecord >= 7.1` dependency in the gemspec. The gem already needed it (it relies on `normalizes`).
+- Require Active Record 7.2 or later. `normalizes` was introduced in 7.1, but on 7.1 a query value that normalizes to `nil` (e.g. `where(name: " ")`) generates `= NULL` instead of `IS NULL`, so it matches nothing. Rather than support 7.1 with that caveat, the minimum is 7.2, where such queries are correctly generated as `IS NULL`.
 
 ### Added
 
 - Test suite (Minitest with an in-memory SQLite database). `bundle exec rake` now runs the tests as well as Standard.
-  CI runs the tests on Active Record 8.1 and 7.1.
+  CI runs the tests on Active Record 8.1 and 7.2.
 - Documentation: fuller README (usage, API, behaviour, the Rake task, caveats, release process) and this changelog.
 
 ## [v0.1.3]

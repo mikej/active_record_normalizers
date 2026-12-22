@@ -27,7 +27,7 @@ class CombinedNormalizersTest < Minitest::Test
     Person.create!(name: nil)
 
     assert_equal "Alice", Person.find_by(name: "\u00A0 Alice ")&.name
-    assert_equal (NORMALIZED_NIL_QUERIES_MATCH_NULL ? 1 : 0), Person.where(name: " ").count
+    assert_equal 1, Person.where(name: " ").count
     assert_equal "Alice", Person.normalize_value_for(:name, "  Alice ")
     assert_nil Person.normalize_value_for(:name, "  ")
   end

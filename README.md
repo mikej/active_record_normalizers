@@ -14,7 +14,7 @@ Used together, these mean "no value" is always stored as `nil` (never `""`), and
 ## Requirements
 
 - Ruby 3.2 or later
-- Rails / Active Record 7.1 or later (the gem is built on `ActiveRecord::Base.normalizes`, added in Rails 7.1)
+- Rails / Active Record 7.2 or later. The gem is built on `ActiveRecord::Base.normalizes`, which was added in 7.1, but on 7.1 querying with a value that normalizes to `nil` generates `= NULL` and matches nothing.
 
 ## Installation
 
@@ -160,11 +160,11 @@ After checking out the repo, run `bin/setup` to install dependencies, and `bin/c
 
 The tests use Minitest with an in-memory SQLite database, so they don't need a Rails app or a database server.
 
-CI also runs the tests against the oldest supported Active Record version, 7.1. To do the same locally:
+CI also runs the tests against the oldest supported Active Record version, 7.2. To do the same locally:
 
 ```bash
-BUNDLE_GEMFILE=gemfiles/rails_7_1.gemfile bundle install
-BUNDLE_GEMFILE=gemfiles/rails_7_1.gemfile bundle exec rake test
+BUNDLE_GEMFILE=gemfiles/rails_7_2.gemfile bundle install
+BUNDLE_GEMFILE=gemfiles/rails_7_2.gemfile bundle exec rake test
 ```
 
 ### Releasing a New Version

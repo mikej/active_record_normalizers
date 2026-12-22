@@ -35,7 +35,7 @@ class NormalizesBlankStringsToNilTest < Minitest::Test
     BlankOnlyRecord.delete_all
     BlankOnlyRecord.create!(name: nil)
 
-    assert_equal (NORMALIZED_NIL_QUERIES_MATCH_NULL ? 1 : 0), BlankOnlyRecord.where(name: " ").count
+    assert_equal 1, BlankOnlyRecord.where(name: " ").count
     assert_nil BlankOnlyRecord.normalize_value_for(:name, " ")
   end
 end
