@@ -1,0 +1,16 @@
+# frozen_string_literal: true
+
+# Runs the test suite against the oldest supported Active Record version.
+#   BUNDLE_GEMFILE=gemfiles/rails_7_2.gemfile bundle install
+#   BUNDLE_GEMFILE=gemfiles/rails_7_2.gemfile bundle exec rake test
+
+source "https://rubygems.org"
+
+gemspec path: ".."
+
+gem "activerecord", "~> 7.2.0"
+
+gem "minitest", "~> 5.25"
+gem "rake", "~> 13.0"
+gem "sqlite3", ">= 2.1"
+gem "standard", "~> 1.3" # required by the Rakefile

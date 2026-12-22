@@ -9,3 +9,6 @@ gem "irb"
 gem "rake", "~> 13.0"
 
 gem "standard", "~> 1.3"
+
+gem "minitest", "~> 5.25"
+gem "sqlite3", ">= 2.1"
