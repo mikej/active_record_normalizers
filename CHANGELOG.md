@@ -5,6 +5,8 @@ All notable changes to this project are documented in this file. Releases are Gi
 
 ## [Unreleased]
 
+## [v0.2.1]
+
 ### Fixed
 
 - Columns declared with `serialize` or `store` raised `NoMethodError` (e.g. `undefined method 'gsub'`) when assigned, because the normalizers were given the deserialized object instead of a string. Since v0.2.0 the normalizations are added after the class body has run, so they now wrap `serialize` instead of the other way round. The normalizers now leave any value that isn't a string unchanged.
@@ -51,7 +53,8 @@ All notable changes to this project are documented in this file. Releases are Gi
   - `ActiveRecordNormalizers::NormalizesBlankStringsToNil`
   - `ActiveRecordNormalizers::StripsLeadingAndTrailingWhitespaceFromStrings`
 
-[Unreleased]: https://github.com/mikej/active_record_normalizers/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/mikej/active_record_normalizers/compare/v0.2.1...HEAD
+[v0.2.1]: https://github.com/mikej/active_record_normalizers/compare/v0.2.0...v0.2.1
 [v0.2.0]: https://github.com/mikej/active_record_normalizers/compare/v0.1.3...v0.2.0
 [v0.1.3]: https://github.com/mikej/active_record_normalizers/compare/v0.1.2...v0.1.3
 [v0.1.2]: https://github.com/mikej/active_record_normalizers/compare/v0.1.1...v0.1.2

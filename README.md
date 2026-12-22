@@ -22,7 +22,7 @@ The gem isn't published to RubyGems. Install it from GitHub, pinned to a release
 
 ```ruby
 # Gemfile
-gem "active_record_normalizers", git: "https://github.com/mikej/active_record_normalizers", tag: "v0.2.0"
+gem "active_record_normalizers", git: "https://github.com/mikej/active_record_normalizers", tag: "v0.2.1"
 ```
 
 Then run `bundle install`. See [CHANGELOG.md](CHANGELOG.md) for the available versions.
